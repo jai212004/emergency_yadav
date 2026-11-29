@@ -1,6 +1,8 @@
+import java.util.HashMap;
+
 public class Main3 {
     public static void main(String[] args) {
-        System.out.println(maxDepth("(1+(2*3)+((8)/4))+1"));
+        System.out.println(romanToInt("IIV"));
     }
 
     public static double median(int[] arr1 , int[] arr2){
@@ -207,5 +209,41 @@ A primitive valid parentheses string is a
             }
         }
         return maxdepth;
+    }
+    /*
+    Roman numerals
+     are represented by seven different symbols:
+I = 1
+V = 5
+X = 10
+L = 50
+C = 100
+D = 500
+M = 1000
+Roman numerals are typically written
+from largest to smallest, left to right.
+ However, in specific cases, a smaller numeral
+placed before a larger one indicates subtraction.
+     */
+    public static int romanToInt(String s) {
+        HashMap<Character , Integer> hs = new HashMap<>(7);
+        hs.put('I' , 1);
+        hs.put('V' , 5);
+        hs.put('X' , 10);
+        hs.put('L' , 50);
+        hs.put('C' , 100);
+        hs.put('D' , 500);
+        hs.put('M' , 1000);
+        int count = hs.get(s.charAt(0));
+        for(int i = 1 ; i < s.length() ; i++){
+            System.out.println(count);
+            if(hs.get(s.charAt(i))>hs.get(s.charAt(i-1))){
+                count = count + hs.get(s.charAt(i)) - 2*hs.get(s.charAt(i-1));
+            }
+            if(hs.get(s.charAt(i))<=hs.get(s.charAt(i-1))){
+                count = count + hs.get(s.charAt(i));
+            }
+        }
+        return count;
     }
 }
