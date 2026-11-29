@@ -1,6 +1,6 @@
 public class Main3 {
     public static void main(String[] args) {
-
+        System.out.println(maxDepth("(1+(2*3)+((8)/4))+1"));
     }
 
     public static double median(int[] arr1 , int[] arr2){
@@ -157,6 +157,55 @@ Find the minimum value of dist.
         return new int[]{-1,-1};
     }
     /*
-
+A valid parentheses string is
+ defined by the following rules:
+It is the empty string "".
+If A is a valid parentheses string,
+ then so is "(" + A + ")".
+If A and B are valid parentheses strings,
+ then A + B is also valid.
+A primitive valid parentheses string is a
+ non-empty valid string
+ that cannot be split into two or more
+ non-empty valid parentheses strings.
      */
+    public String removeOuterParentheses(String s) {
+        String cpy = "";
+        int counter = 0;
+        for(int i = 0 ; i < s.length() ; i++){
+            if(s.charAt(i)=='('){
+                if(counter==0) {
+                    counter++;
+                }else{
+                    counter++;
+                    cpy = cpy + s.charAt(i);
+                }
+            }
+            if(s.charAt(i)==')'){
+                if(counter==1) {
+                    counter--;
+                }else{
+                    counter--;
+                    cpy = cpy + s.charAt(i);
+                }
+            }
+        }
+        return cpy;
+    }
+    public static int maxDepth(String s) {
+        int counter = 0;
+        int maxdepth = 0;
+        for(int i = 0 ; i < s.length() ; i++){
+            if(s.charAt(i)=='('){
+                counter++;
+                if(counter>maxdepth){
+                    maxdepth=counter;
+                }
+            }
+            if(s.charAt(i)==')'){
+                counter--;
+            }
+        }
+        return maxdepth;
+    }
 }
