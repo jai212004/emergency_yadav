@@ -126,7 +126,37 @@ Find the minimum value of dist.
     }
 
     public int[] findPeakGrid(int[][] mat){
-        int lowCol = 0;
-        int
+        int low = 0;
+        int high = mat[0].length-1;
+        while (low<=high){
+            int midCol = (low+high)/2;
+            int maxRow = 0;
+            for(int i = 0 ; i < mat.length ; i++){
+                if(mat[i][midCol]>mat[maxRow][midCol]){
+                    maxRow=i;
+                }
+            }
+            int left = Integer.MIN_VALUE;
+            if(midCol>0){
+                left=mat[maxRow][midCol-1];
+            }
+            int right = Integer.MIN_VALUE;
+            if(midCol<mat[0].length-1){
+                right=mat[maxRow][midCol+1];
+            }
+
+            int element = mat[maxRow][midCol];
+            if(element>right && element>left){
+                return new int[]{maxRow , midCol};
+            }else if(element>right){
+                high=midCol-1;
+            }else{
+                low=midCol+1;
+            }
+        }
+        return new int[]{-1,-1};
     }
+    /*
+
+     */
 }
