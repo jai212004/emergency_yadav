@@ -95,7 +95,7 @@ Find the minimum value of dist.
         return count;
     }
 
-    public int[] findPeakGrid(int[][] mat) {
+    public int[] findPeakGrid1(int[][] mat) {
         int rows = mat.length;
         int column = mat[0].length;
         for(int i = 0 ; i < mat.length ; i++){
@@ -103,19 +103,19 @@ Find the minimum value of dist.
                 int element = mat[i][j];
                 int up = Integer.MIN_VALUE;
                 if(i>0){
-                    up=i-1;
+                    up=mat[i-1][j];
                 }
                 int down = Integer.MIN_VALUE;
                 if(i<rows-1){
-                    down=i+1;
+                    down=mat[i+1][j];
                 }
                 int left = Integer.MIN_VALUE;
                 if(j>0){
-                    left=j-1;
+                    left=mat[i][j-1];
                 }
                 int right = Integer.MIN_VALUE;
                 if(j<column-1){
-                    right=j+1;
+                    right=mat[i][j+1];
                 }
                 if(element>right && element>up && element>left && element>down){
                     return new int[]{i , j};
@@ -123,5 +123,10 @@ Find the minimum value of dist.
             }
         }
         return new int[]{-1 , -1};
+    }
+
+    public int[] findPeakGrid(int[][] mat){
+        int lowCol = 0;
+        int
     }
 }
