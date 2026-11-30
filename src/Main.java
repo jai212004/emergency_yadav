@@ -8,15 +8,7 @@ import static java.lang.Math.min;
 
 public class Main {
     public static void main(String[] args) {
-        int[][] arr = {{1,2,3},{4,5,6},{7,8,9},{10,11,12}};
-//        for(int i = 0 ; i < arre.length ; i++){
-//            for(int j = i ; j < arre[i].length; j++){
-//                System.out.println(arre[i][j]);
-//            }
-//        }
-        int[] arr1 = {1,4,5,9};
-        int[] arr2 = {2,3,6,11};
-        System.out.println(kthElement(arr1 , arr2 , 2));
+        System.out.println(myAtoi("a1b2c3d4e5"));
     }
     /*
     Given an array nums of n integers.
@@ -1986,6 +1978,51 @@ Explanation: The elements of the matrix in
         return low;
     }
     /*
-    doone
+Example 1:
+Input: s = " -12345"
+Output: -12345
+Explanation:
+Ignore leading whitespaces.
+The sign '-' is encountered,
+indicating the number is negative.
+Digits 12345 are read and converted to -12345.
+Example 2:
+Input: s = "4193 with words"
+Output: 4193
+Explanation:
+Read the digits 4193 and stop
+when encountering the first
+non-digit character (w).
+Example 3:
+Input: s = " +004500abc"
+Output:
+4500
      */
+    public static int myAtoi(String input) {
+        boolean minus = false;
+        boolean found = false;
+        int count = 0;
+        boolean start = false;
+        int number = 0;
+        for(int i = 0 ; i < input.length() ; i++){
+            char c = input.charAt(i);
+            if(c=='+'){
+                found=true;
+            }if()
+            if(c=='-'){
+                minus=true;
+            }
+            if(Character.isDigit(c)){
+                int num = c-48;
+                number = number*10 + num;
+            }else{
+                number=0;
+            }
+        }
+        if(minus){
+            number = number*(-1);
+        }
+        System.out.println(number);
+        return number;
+    }
 }
