@@ -2117,7 +2117,7 @@ Explanation:
 Both "bab" and "aba" are valid palindromic
  substrings of length 3. Return either.
      */
-    public String longestPalindrome(String s) {
+    public String longestPalindrome1(String s) {
         String res = "";
         for(int i = 0 ; i < s.length() ; i++){
             String a = s;
@@ -2139,5 +2139,17 @@ Both "bab" and "aba" are valid palindromic
             }
         }
         return res;
+    }
+
+    public static String longestPalindrome(String s){
+        int res = 0;
+        for (int i = 0 ; i < s.length() ; i++){
+
+        }
+    }
+
+    public static String check(String s , int index){
+        int left = index-1;
+        int right = index+1;
     }
 }
