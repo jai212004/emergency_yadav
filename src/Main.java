@@ -8,7 +8,7 @@ import static java.lang.Math.min;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println(myAtoi("a1b2c3d4e5"));
+
     }
     /*
     Given an array nums of n integers.
@@ -1999,30 +1999,63 @@ Output:
 4500
      */
     public static int myAtoi(String input) {
-        boolean minus = false;
-        boolean found = false;
-        int count = 0;
-        boolean start = false;
-        int number = 0;
-        for(int i = 0 ; i < input.length() ; i++){
-            char c = input.charAt(i);
-            if(c=='+'){
-                found=true;
-            }if()
-            if(c=='-'){
-                minus=true;
+        int i = 0, n = input.length();
+
+        // Step 1: Skip leading spaces
+        while (i < n && input.charAt(i) == ' ') {
+            i++;
+        }
+
+        // Step 2: Determine the sign
+        int sign = 1;
+        if (i < n && input.charAt(i) == '-') {
+            sign = -1;
+            i++;
+        } else if (i < n && input.charAt(i) == '+') {
+            i++;
+        }
+
+        // Step 3: Parse digits and calculate result
+        long result = 0;
+        while (i < n && Character.isDigit(input.charAt(i))) {
+            result = result * 10 + (input.charAt(i) - '0');
+            i++;
+
+            // Step 4: Check for overflow
+            if (result * sign >= Integer.MAX_VALUE) {
+                return Integer.MAX_VALUE;
             }
-            if(Character.isDigit(c)){
-                int num = c-48;
-                number = number*10 + num;
-            }else{
-                number=0;
+            if (result * sign <= Integer.MIN_VALUE) {
+                return Integer.MIN_VALUE;
             }
         }
-        if(minus){
-            number = number*(-1);
+
+        // Step 5: Return the result with sign
+        return (int)(result * sign);
+    }
+
+    public static int countSub(String arr){
+        int ans = 0;
+        for(int i = 0 ; i < arr.length() ; i++){
+            int[] freq = new int[10];
+            for(int j = i ; j < arr.length() ; j++){
+                freq[arr.charAt(j)-'a']++;
+                int odd = getFreq(freq);
+                if(odd<=1){
+                    ans++;
+                }
+            }
         }
-        System.out.println(number);
-        return number;
+        return ans;
+    }
+
+    public static int getFreq(int[] arr){
+        int odd = 0;
+        for(int i = 0 ; i < arr.length ; i++){
+            if(arr[i]%2==1){
+                odd++;
+            }
+        }
+        return odd;
     }
 }
