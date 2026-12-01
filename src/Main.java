@@ -2142,14 +2142,29 @@ Both "bab" and "aba" are valid palindromic
     }
 
     public static String longestPalindrome(String s){
-        int res = 0;
+        String res = "";
         for (int i = 0 ; i < s.length() ; i++){
-
+            String rest = check(s , i);
+            if(rest.length()>res.length()){
+                res = rest;
+            }
         }
+        return res;
     }
 
     public static String check(String s , int index){
         int left = index-1;
         int right = index+1;
+        String test = "";
+        while(left>=0 && right<s.length()){
+            if(s.charAt(left)==s.charAt(right)){
+                test=s.substring(left , right+1);
+                left--;
+                right++;
+            }else{
+                break;
+            }
+        }
+        return test;
     }
 }
