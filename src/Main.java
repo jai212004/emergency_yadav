@@ -8,7 +8,7 @@ import static java.lang.Math.min;
 
 public class Main {
     public static void main(String[] args) {
-
+        System.out.println(myPow(2.2 , 4));
     }
     /*
     Given an array nums of n integers.
@@ -2057,5 +2057,51 @@ Output:
             }
         }
         return odd;
+    }
+
+    public static int beautySum1(int[] arr) {
+        // difference of most frequent and least frequent;
+        int max = Integer.MIN_VALUE;
+        int min = Integer.MAX_VALUE;
+        for(int i = 0 ; i < arr.length ; i++){
+            if(arr[i]>max){
+                max=arr[i];
+            }
+            if(arr[i]<min && arr[i]!=0){
+                min=arr[i];
+            }
+        }
+        return max-min;
+    }
+
+    public static int beautySum(String s){
+        int sum = 0;
+        for(int i = 0 ; i < s.length() ; i++){
+            int[] arr = new int[26];
+            for(int j = i ; j < s.length() ; j++){
+                arr[s.charAt(j)-'a']++;
+                sum = sum + beautySum1(arr);
+            }
+        }
+        return sum;
+    }
+
+    public static double myPow(double x, int n) {
+        long p = n;
+        if(p<0){
+            x=1/x;
+            p=-p;
+        }
+        double res = 1;
+        while(p!=0){
+            if(p%2==1){
+                res=res*x;
+                p--;
+            }else{
+                x = x*x;
+                p=p/2;
+            }
+        }
+        return res;
     }
 }
