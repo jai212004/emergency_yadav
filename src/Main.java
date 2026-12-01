@@ -2104,4 +2104,40 @@ Output:
         }
         return res;
     }
+    /*
+    Given a string s,
+     return the longest palindromic substring in s.
+A palindromic substring is a contiguous
+ sequence of characters within the string
+  that reads the same forward and backward.
+Example 1:
+Input: s = "babad"
+Output: "bab"
+Explanation:
+Both "bab" and "aba" are valid palindromic
+ substrings of length 3. Return either.
+     */
+    public String longestPalindrome(String s) {
+        String res = "";
+        for(int i = 0 ; i < s.length() ; i++){
+            String a = s;
+            for(int j = i ; j < s.length() ; j++){
+                String test = a.substring(i , j+1);
+                if(j-i+1 > res.length() && checkPalin(test)){
+                    res=test;
+                }
+            }
+        }
+        return res;
+    }
+    public static boolean checkPalin(String s){
+        boolean res = true;
+        for(int i = s.length()-1 ; i >= 0 ; i--){
+            if(s.charAt(i)!=s.charAt(s.length()-i-1)){
+                res = false;
+                break;
+            }
+        }
+        return res;
+    }
 }
