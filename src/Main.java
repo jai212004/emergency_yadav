@@ -2249,4 +2249,20 @@ Output: [15, 7, -5, 20, 10]
         subseq(0 , nums , ls2 , ls);
         return ls;
     }
+    public boolean checkSubsequenceSum(int[] nums, int k) {
+        boolean res = false;
+        List<List<Integer>> ls = powerSet(nums);
+        for(int i = 0 ; i < ls.size() ; i++){
+            int sum = 0;
+            List<Integer> ls2 = ls.get(i);
+            for(int j = 0 ; j < ls2.size() ; j++){
+                sum = sum + ls2.get(j);
+            }
+            if (sum==k){
+                res = true;
+                break;
+            }
+        }
+        return res;
+    }
 }
