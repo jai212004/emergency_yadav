@@ -9,6 +9,7 @@ import static java.lang.Math.min;
 public class Main {
     public static void main(String[] args) {
         System.out.println(myPow(2.2 , 4));
+        System.out.println(checkPrime(19));
     }
     /*
     Given an array nums of n integers.
@@ -2142,19 +2143,21 @@ Both "bab" and "aba" are valid palindromic
     }
 
     public static String longestPalindrome(String s){
-        String res = "";
+        String res = s.substring(0,1);
         for (int i = 0 ; i < s.length() ; i++){
-            String rest = check(s , i);
-            if(rest.length()>res.length()){
-                res = rest;
+            String odd = check(s , i , i);
+            String even = check(s , i , i+1);
+            if(odd.length()>res.length()){
+                res=odd;
+            }
+            if(even.length()>res.length()){
+                res=even;
             }
         }
         return res;
     }
 
-    public static String check(String s , int index){
-        int left = index-1;
-        int right = index+1;
+    public static String check(String s , int left , int right){
         String test = "";
         while(left>=0 && right<s.length()){
             if(s.charAt(left)==s.charAt(right)){
@@ -2166,5 +2169,27 @@ Both "bab" and "aba" are valid palindromic
             }
         }
         return test;
+    }
+    /*
+    A digit string is considered good if the digits at even indices
+    (0-based) are even digits (0, 2, 4, 6, 8) and the digits at odd indices are prime digits (2, 3, 5, 7).
+     */
+    public int countGoodNumbers(long n) {
+
+    }
+    public static boolean checkPrime(int n){
+        if(n==1){
+            return true;
+        }else if(n==2){
+            return true;
+        }
+        boolean res = true;
+        for(int i = 2 ; i <= Math.sqrt(n) ; i++){
+            if(n%i==0){
+                res=false;
+                break;
+            }
+        }
+        return res;
     }
 }
