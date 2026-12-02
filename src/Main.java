@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 import static java.lang.Math.floor;
 import static java.lang.Math.min;
@@ -10,6 +7,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println(myPow(2.2 , 4));
         System.out.println(checkPrime(19));
+        System.out.println(countGoodNumbers(3));
     }
     /*
     Given an array nums of n integers.
@@ -2174,8 +2172,26 @@ Both "bab" and "aba" are valid palindromic
     A digit string is considered good if the digits at even indices
     (0-based) are even digits (0, 2, 4, 6, 8) and the digits at odd indices are prime digits (2, 3, 5, 7).
      */
-    public int countGoodNumbers(long n) {
-
+    public static int countGoodNumbers(long n) {
+        long mod = 1_000_000_007L;
+        long even = (n+1)/2;
+        long odd = n/2;
+        return (int) ((long) power(5 , even) * power(4 , odd) % mod);
+    }
+    public static int power(long base , long exp){
+        long mod = 1_000_000_007L;
+        long res = 1;
+        base = base%mod;
+        while (exp!=0){
+            if(exp%2==0){
+                base = base*base%mod;
+                exp = exp/2;
+            }else{
+                res = res * base % mod;
+                exp--;
+            }
+        }
+        return (int) (res%mod);
     }
     public static boolean checkPrime(int n){
         if(n==1){
@@ -2191,5 +2207,46 @@ Both "bab" and "aba" are valid palindromic
             }
         }
         return res;
+    }
+    /*
+    Reverse a Stack
+
+Core
+You are given a stack of integers.
+Your task is to reverse the stack using recursion.
+ You may only use standard stack operations
+  (push, pop, top/peek, isEmpty).
+ You are not allowed to use any loop constructs
+or additional data structures like arrays or queues.
+
+Your solution must modify the input
+stack in-place to reverse the order of its elements.
+
+Example 1:
+Input: stack = [4, 1, 3, 2]
+
+Output: [2, 3, 1, 4]
+
+Example 2:
+Input: stack = [10, 20, -5, 7, 15]
+
+Output: [15, 7, -5, 20, 10]
+     */
+    //file:///Users/jaianmol/Downloads/recursion_tree_with_code_steps.html
+    public void subseq(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(index==arr.length){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        current.add(arr[index]);
+        subseq(index+1 , arr , current , res);
+        current.remove((current.size()-1));
+        subseq(index+1 , arr , current , res);
+    }
+    public List<List<Integer>> powerSet(int[] nums) {
+        List<List<Integer>> ls = new ArrayList<>();
+        List<Integer> ls2 = new ArrayList<>();
+        subseq(0 , nums , ls2 , ls);
+        return ls;
     }
 }
