@@ -2265,4 +2265,14 @@ Output: [15, 7, -5, 20, 10]
         }
         return res;
     }
+    public void checkSum2(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(index == arr.length){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        current.add(arr[index]);
+        checkSum2(index+1 , arr , current , res);
+        current.remove(current.size()-1);
+        checkSum2(index+1 , arr , current , res);
+    }
 }
