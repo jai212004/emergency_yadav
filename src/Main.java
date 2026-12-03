@@ -2285,7 +2285,7 @@ Input : nums = [2, 3]
 Output : [0, 2, 3, 5]
      */
 
-    public List<Integer> subsetSums(int[] nums) {
+    public List<Integer> subsetSums1(int[] nums) {
        int index = 0;
        List<Integer> current = new ArrayList<>();
        List<List<Integer>> res = new ArrayList<>();
@@ -2318,5 +2318,18 @@ Output : [0, 2, 3, 5]
     /*
     subset_sums_tree_with_code_steps.html
      */
+    public static List<Integer> subsetSums(int[] nums){
+        List<Integer> ls = new ArrayList<>();
+        func(0 , 0 , nums , ls);
+        return ls;
+    }
 
+    public static void func(int index , int sum , int[] arr , List<Integer> ls){
+        if(index==arr.length){
+            ls.add(sum);
+            return;
+        }
+        func(index+1 , sum+arr[index] , arr , ls);
+        func(index+1 , sum , arr , ls);
+    }
 }
