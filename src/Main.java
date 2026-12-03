@@ -2275,4 +2275,44 @@ Output: [15, 7, -5, 20, 10]
         current.remove(current.size()-1);
         checkSum2(index+1 , arr , current , res);
     }
+
+    /*
+    Given an array nums of n integers.
+  Return array of sum of all subsets of the array nums.
+Output can be returned in any order.
+Example 1:
+Input : nums = [2, 3]
+Output : [0, 2, 3, 5]
+     */
+
+    public List<Integer> subsetSums(int[] nums) {
+       int index = 0;
+       List<Integer> current = new ArrayList<>();
+       List<List<Integer>> res = new ArrayList<>();
+       subset(index , nums , current , res);
+       return sum(nums , res);
+    }
+
+    public void subset(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(index==arr.length){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        current.add(arr[index]);
+        subset(index+1 , arr , current , res);
+        current.remove(current.size()-1);
+        subset(index+1 , arr , current , res);
+    }
+
+    public List<Integer> sum(int[] arr , List<List<Integer>> ls){
+        List<Integer> res = new ArrayList<>();
+        for(int i = 0 ; i < ls.size() ; i++){
+            int sum = 0;
+            for(int j = 0 ; j < ls.get(i).size() ; j++){
+                sum = sum + ls.get(i).get(j);
+            }
+            res.add(sum);
+        }
+        return res;
+    }
 }
