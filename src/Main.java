@@ -5,9 +5,8 @@ import static java.lang.Math.min;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println(myPow(2.2 , 4));
-        System.out.println(checkPrime(19));
-        System.out.println(countGoodNumbers(3));
+        int[] nums = {4,2,10,5,1,3};
+        System.out.println(resUlt(nums , 5));
     }
     /*
     Given an array nums of n integers.
@@ -2249,7 +2248,7 @@ Output: [15, 7, -5, 20, 10]
         subseq(0 , nums , ls2 , ls);
         return ls;
     }
-    public boolean checkSubsequenceSum(int[] nums, int k) {
+    public boolean checkSubsequenceSum7(int[] nums, int k) {
         boolean res = false;
         List<List<Integer>> ls = powerSet(nums);
         for(int i = 0 ; i < ls.size() ; i++){
@@ -2318,18 +2317,31 @@ Output : [0, 2, 3, 5]
     /*
     subset_sums_tree_with_code_steps.html
      */
-    public static List<Integer> subsetSums(int[] nums){
-        List<Integer> ls = new ArrayList<>();
-        func(0 , 0 , nums , ls);
-        return ls;
+    public boolean checkSubsequenceSum(int[] nums , int target){
+        return func(0 , 0 , nums , target);
     }
 
-    public static void func(int index , int sum , int[] arr , List<Integer> ls){
+    public static boolean func(int index , int sum , int[] arr , int k){
         if(index==arr.length){
-            ls.add(sum);
+            return sum==k;
+        }
+        return func(index+1 , sum+arr[index] , arr , k) || func(index+1 , sum , arr, k );
+    }
+    //hmm sum was the input variable for function , so each call had its own copy
+
+    public static void helper(int index , int sum , int[] arr , int k , List<Integer> res){
+        if(index==arr.length){
+            if(sum==k){
+                res.add(sum);
+            }
             return;
         }
-        func(index+1 , sum+arr[index] , arr , ls);
-        func(index+1 , sum , arr , ls);
+        helper(index+1 , sum + arr[index] , arr , k , res);
+        helper(index+1 , sum , arr , k , res);
+    }
+    public static int resUlt(int[] nums , int k){
+        List<Integer> ls = new ArrayList<>();
+        helper(0 , 0 , nums , k , ls);
+        return ls.size();
     }
 }

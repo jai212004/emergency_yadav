@@ -1,4 +1,6 @@
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class Main3 {
     public static void main(String[] args) {
@@ -226,24 +228,42 @@ from largest to smallest, left to right.
 placed before a larger one indicates subtraction.
      */
     public static int romanToInt(String s) {
-        HashMap<Character , Integer> hs = new HashMap<>(7);
-        hs.put('I' , 1);
-        hs.put('V' , 5);
-        hs.put('X' , 10);
-        hs.put('L' , 50);
-        hs.put('C' , 100);
-        hs.put('D' , 500);
-        hs.put('M' , 1000);
+        HashMap<Character, Integer> hs = new HashMap<>(7);
+        hs.put('I', 1);
+        hs.put('V', 5);
+        hs.put('X', 10);
+        hs.put('L', 50);
+        hs.put('C', 100);
+        hs.put('D', 500);
+        hs.put('M', 1000);
         int count = hs.get(s.charAt(0));
-        for(int i = 1 ; i < s.length() ; i++){
+        for (int i = 1; i < s.length(); i++) {
             System.out.println(count);
-            if(hs.get(s.charAt(i))>hs.get(s.charAt(i-1))){
-                count = count + hs.get(s.charAt(i)) - 2*hs.get(s.charAt(i-1));
+            if (hs.get(s.charAt(i)) > hs.get(s.charAt(i - 1))) {
+                count = count + hs.get(s.charAt(i)) - 2 * hs.get(s.charAt(i - 1));
             }
-            if(hs.get(s.charAt(i))<=hs.get(s.charAt(i-1))){
+            if (hs.get(s.charAt(i)) <= hs.get(s.charAt(i - 1))) {
                 count = count + hs.get(s.charAt(i));
             }
         }
         return count;
+    }
+    public static void helper(int index , int sum , int[] arr , int k , List<Integer> current , List<List<Integer>> res){
+        if(index==arr.length){
+            if(sum==k){
+                res.add(new ArrayList<>(current));
+            }
+            return;
+        }
+        current.add(arr[index]);
+        helper(index+1 , sum + arr[index] , arr , k , current , res);
+        current.remove(current.size()-1);
+        helper(index+1 , sum , arr , k , current , res);
+    }
+    public static List<List<Integer>> resUlt(int[] nums , int k){
+        List<Integer> ls = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        helper(0 , 0 , nums , k , ls , res);
+        return res;
     }
 }
