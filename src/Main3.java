@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
@@ -265,5 +266,49 @@ placed before a larger one indicates subtraction.
         List<List<Integer>> res = new ArrayList<>();
         helper(0 , 0 , nums , k , ls , res);
         return res;
+    }
+
+    public static void helping(int index , int[] nums , int remaining , List<Integer> current , List<List<Integer>> res){
+        if(remaining==0){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        if(index==nums.length || remaining<0){
+            return;
+        }
+        current.add(nums[index]);
+        helping(index , nums , remaining-nums[index] , current , res);
+        current.remove(current.size()-1);
+        helping(index+1 , nums , remaining , current , res);
+    }
+    public static List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<Integer> current = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        helping(0 , candidates , target , current , res);
+        return res;
+    }
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        Arrays.sort(candidates);
+        List<Integer> current = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        helper22(0 , candidates , target , current , res);
+        return res;
+    }
+    public static void helper22(int index , int[] arr , int remaining , List<Integer> current , List<List<Integer>> res){
+        if(remaining==0){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        if(index==arr.length || remaining<0){
+            return;
+        }
+        current.add(arr[index]);
+        helper22(index+1 , arr , remaining-arr[index] , current , res);
+        current.remove(current.size()-1);
+        int next = index+1;
+        while(next!=arr.length && arr[next]==arr[index]){
+            next++;
+        }
+        helper22(next , arr , remaining , current , res);
     }
 }
