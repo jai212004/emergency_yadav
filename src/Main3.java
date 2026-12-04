@@ -311,4 +311,31 @@ placed before a larger one indicates subtraction.
         }
         helper22(next , arr , remaining , current , res);
     }
+    /*
+    Generate Binary Strings Without Consecutive 1s
+Companies
+Given an integer n, return all binary strings of
+ length n that do not contain consecutive 1s.
+ Return the result in lexicographically increasing
+  order.
+A binary string is a string consisting only of
+ characters '0' and '1'.
+     */
+    public List<String> generateBinaryStrings(int n) {
+        String res = "";
+        List<String> ls = new ArrayList<>();
+        addhelp(n , '0' , res , ls);
+        return ls;
+    }
+
+    public static void addhelp(int n , char prev , String s , List<String> res){
+        if(s.length()==n){
+            res.add(s);
+            return;
+        }
+        addhelp(n , '0' , s+'0' , res);
+        if(prev!='1'){
+            addhelp(n , '1' , s+'1' , res);
+        }
+    }
 }
