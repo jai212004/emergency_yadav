@@ -2388,4 +2388,28 @@ Output : [0, 2, 3, 5]
         current.remove(current.size()-1);
         helpeer(index+1 , remaining , arr , current , res);
     }
+    public void helpeer2(int index , int remaining , int[] arr , List<Integer> current , List<List<Integer>> res){
+        Arrays.sort(arr);
+        if(remaining==0){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        if(index==arr.length || remaining<0){
+            return;
+        }
+        current.add(arr[index]);
+        helpeer2(index+1, remaining-arr[index] , arr , current , res);
+        current.remove(current.size()-1);
+        int next = index + 1;
+        while(next < arr.length && arr[next]==arr[index]){
+            next++;
+        }
+        helpeer2(next , remaining , arr , current , res);
+    }
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        List<Integer> ls = new ArrayList<>();
+        List<List<Integer>> ls2 = new ArrayList<>();
+        helpeer2(0 , target , candidates , ls , ls2);
+        return ls2;
+    }
 }
