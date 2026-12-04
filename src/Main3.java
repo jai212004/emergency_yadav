@@ -338,4 +338,37 @@ A binary string is a string consisting only of
             addhelp(n , '1' , s+'1' , res);
         }
     }
+
+    public static void hellp(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(index==arr.length){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        current.add(arr[index]);
+        hellp(index+1 , arr , current , res);
+        current.remove(current.size()-1);
+        hellp(index+1 , arr , current , res);
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<Integer> current = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        hell(0 , nums , current , res);
+        return res;
+    }
+
+    public static void hell(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(index==arr.length){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        current.add(arr[index]);
+        hell(index+1 , arr , current , res);
+        current.remove(current.size()-1);
+        int next = index+1;
+        while (next<arr.length && arr[index]==arr[next]){
+            next++;
+        }
+        hell(index+1 , arr , current , res);
+    }
 }

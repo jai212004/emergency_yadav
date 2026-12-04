@@ -2300,7 +2300,11 @@ Output : [0, 2, 3, 5]
         current.add(arr[index]);
         subset(index+1 , arr , current , res);
         current.remove(current.size()-1);
-        subset(index+1 , arr , current , res);
+        int next = index+1;
+        while(next<arr.length && arr[next]==arr[index]){
+            next++;
+        }
+        subset(next , arr , current , res);
     }
 
     public List<Integer> sum(int[] arr , List<List<Integer>> ls){
