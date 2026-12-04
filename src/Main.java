@@ -2344,4 +2344,48 @@ Output : [0, 2, 3, 5]
         helper(0 , 0 , nums , k , ls);
         return ls.size();
     }
+    /*
+    solve(0,7) []
+  solve(0,5) [2]
+    solve(0,3) [2,2]
+      solve(0,1) [2,2,2]
+        solve(0,-1) [2,2,2,2]   overshoot
+        solve(1,1)  [2,2,2]
+          solve(1,-2) [2,2,2,3] overshoot
+          solve(2,1)            out of numbers
+      solve(1,3) [2,2]
+        solve(1,0) [2,2,3]      SAVE
+        solve(2,3)              out of numbers
+    solve(1,5) [2]
+      solve(1,2) [2,3]
+        solve(1,-1) [2,3,3]     overshoot
+        solve(2,2)              out of numbers
+      solve(2,5)                out of numbers
+  solve(1,7) []
+    solve(1,4) [3]
+      solve(1,1) [3,3]
+        solve(1,-2) [3,3,3]     overshoot
+        solve(2,1)              out of numbers
+      solve(2,4)                out of numbers
+    solve(2,7)                  out of numbers
+     */
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<Integer> ls = new ArrayList<>();
+        List<List<Integer>> ls2 = new ArrayList<>();
+        helpeer(0 , target , candidates , ls , ls2);
+        return ls2;
+    }
+    public void helpeer(int index , int remaining , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(remaining==0){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        if(index==arr.length || remaining<0){
+            return;
+        }
+        current.add(arr[index]);
+        helpeer(index, remaining-arr[index] , arr , current , res);
+        current.remove(current.size()-1);
+        helpeer(index+1 , remaining , arr , current , res);
+    }
 }
