@@ -287,7 +287,7 @@ placed before a larger one indicates subtraction.
         helping(0 , candidates , target , current , res);
         return res;
     }
-    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+    public List<List<Integer>> combinationSum23(int[] candidates, int target) {
         Arrays.sort(candidates);
         List<Integer> current = new ArrayList<>();
         List<List<Integer>> res = new ArrayList<>();
@@ -373,5 +373,31 @@ A binary string is a string consisting only of
             next++;
         }
         hell(index+1 , arr , current , res);
+    }
+
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        Arrays.sort(candidates);
+        List<Integer> current = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        hel(0 , target , candidates , current , res);
+        return res;
+    }
+
+    public static void hel(int index , int remaining , int[] arr , List<Integer> current , List<List<Integer>> res){
+        if(remaining==0){
+            res.add(new ArrayList<>(current));
+            return;
+        }
+        if(remaining<0 || index==arr.length){
+            return;
+        }
+        current.add(arr[index]);
+        hel(index+1 , remaining-arr[index] , arr , current , res);
+        current.remove(current.size()-1);
+        int next = index+1;
+        while(next<arr.length && arr[next]==arr[index]){
+            next++;
+        }
+        hel(next , remaining , arr , current , res);
     }
 }
