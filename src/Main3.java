@@ -351,6 +351,7 @@ A binary string is a string consisting only of
     }
 
     public List<List<Integer>> subsetsWithDup(int[] nums) {
+        Arrays.sort(nums);
         List<Integer> current = new ArrayList<>();
         List<List<Integer>> res = new ArrayList<>();
         hell(0 , nums , current , res);
@@ -359,7 +360,9 @@ A binary string is a string consisting only of
 
     public static void hell(int index , int[] arr , List<Integer> current , List<List<Integer>> res){
         if(index==arr.length){
-            res.add(new ArrayList<>(current));
+            if(!res.contains(current)) {
+                res.add(new ArrayList<>(current));
+            }
             return;
         }
         current.add(arr[index]);
