@@ -448,4 +448,47 @@ A binary string is a string consisting only of
             return;
         }
     }
+
+    public static void generatepho(int index , int charindex , String digits , String[] map , StringBuilder s , List<StringBuilder> res){
+        if(index==digits.length()){
+            res.add(new StringBuilder(s));
+            return;
+        }
+        if(charindex==map[digits.charAt(index)-'0'].length()){
+            return;
+        }
+        s.append(map[digits.charAt(index)-'0'].charAt(charindex));
+        generatepho(index+1 , 0 , digits , map , s , res);
+        s.deleteCharAt(s.length()-1);
+        generatepho(index , charindex+1 , digits , map , s , res);
+    }
+
+    public static List<String> letterCombinations(String digits){
+        String[] map = {"" , "" , "abc" , "def" , "ghi" , "jkl" , "mno" , "pqrs" , "tuv" , "wxyz"};
+        StringBuilder s = new StringBuilder();
+        List<StringBuilder> res = new ArrayList<>();
+        List<String> res2 = new ArrayList<>();
+        generatepho(0 , 0 , digits , map , s , res);
+        for(int i = 0 ; i < res.size() ; i++){
+            res2.add(res.get(i).toString());
+        }
+        return res2;
+    }
+
+    public static void generateParenthesis(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
+        if(open==n && close==n){
+            res.add(new StringBuilder(s));
+            return;
+        }
+        if(open<n){
+            s.append("(");
+            generateParenthesis(n , open+1 , close , s , res);
+            s.deleteCharAt(s.length()-1);
+        }
+        if(close<open){
+            s.append(")");
+            generateParenthesis(n , open , close+1 , s , res);
+            s.deleteCharAt(s.length()-1);
+        }
+    }
 }
