@@ -5,7 +5,10 @@ import java.util.List;
 
 public class Main3 {
     public static void main(String[] args) {
-        System.out.println((int)'4'-48);
+        List<String> ls = generateParenthesis(5);
+        for(int i = 0 ; i < ls.size() ; i++){
+            System.out.println(ls.get(i));
+        }
     }
 
     public static double median(int[] arr1 , int[] arr2){
@@ -402,26 +405,30 @@ A binary string is a string consisting only of
     }
 
     public static List<String> generateParenthesis(int n) {
-        List<String> res = new ArrayList<>();
-        String s = "";
+        List<StringBuilder> res = new ArrayList<>();
+        StringBuilder s = new StringBuilder();
         hitler(n , 0 , 0 , s , res);
-        return res;
+        List<String> res1 = new ArrayList<>();
+        for(int i = 0 ; i < res.size() ; i++){
+            res1.add(res.get(i).toString());
+        }
+        return res1;
     }
 
-    public static void hitler(int n , int open , int close , String s , List<String> res){
+    public static void hitler(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
         if(open==n && close==n){
-            res.add(s);
+            res.add(new StringBuilder(s));
             return;
         }
         if(open<n){
-            s=s+"(";
+            s.append("(");
             hitler(n , open+1 , close , s , res);
-            s=s+")";
+            s.deleteCharAt(s.length()-1);
         }
         if(close<open){
-            s=s+")";
+            s.append(")");
             hitler(n , open , close+1 , s , res);
-            s=s+"(";
+            s.deleteCharAt(s.length()-1);
         }
     }
 }
