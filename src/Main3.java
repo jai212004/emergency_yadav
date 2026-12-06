@@ -431,4 +431,21 @@ A binary string is a string consisting only of
             s.deleteCharAt(s.length()-1);
         }
     }
+
+    public void jaihind(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
+        if(open==n && close==n){
+            res.add(new StringBuilder(s));
+            return;
+        }
+        if(open<n){
+            s.append("(");
+            jaihind(n , open+1 , close , s , res);
+            return;
+        }
+        if(close<open){
+            s.append(")");
+            jaihind(n , open , close+1 , s , res);
+            return;
+        }
+    }
 }
