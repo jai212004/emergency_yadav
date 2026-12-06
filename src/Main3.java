@@ -400,4 +400,28 @@ A binary string is a string consisting only of
         }
         hel(next , remaining , arr , current , res);
     }
+
+    public static List<String> generateParenthesis(int n) {
+        List<String> res = new ArrayList<>();
+        String s = "";
+        hitler(n , 0 , 0 , s , res);
+        return res;
+    }
+
+    public static void hitler(int n , int open , int close , String s , List<String> res){
+        if(open==n && close==n){
+            res.add(s);
+            return;
+        }
+        if(open<n){
+            s=s+"(";
+            hitler(n , open+1 , close , s , res);
+            s=s+")";
+        }
+        if(close<open){
+            s=s+")";
+            hitler(n , open , close+1 , s , res);
+            s=s+"(";
+        }
+    }
 }
