@@ -1,0 +1,44 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main7 {
+    public static void main(String[] args) {
+
+    }
+
+    public List<String> generateParenthesis(int n) {
+        List<StringBuilder> ls = new ArrayList<>();
+        StringBuilder s = new StringBuilder();
+        help(n , 0 , 0 , s ,ls);
+        List<String> ls2 = new ArrayList<>();
+        for(int i = 0 ; i < ls.size() ; i++){
+            ls2.add(ls.get(i).toString());
+        }
+        return ls2;
+    }
+
+    public static void help(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
+        if(n==open && n==close){
+            res.add(new StringBuilder(s));
+            return;
+        }
+        if(open<n){
+            s.append("(");
+            help(n , open+1 , close , s , res);
+            s.deleteCharAt(s.length()-1);
+        }
+        if(close<open){
+            s.append(")");
+            help(n , open , close+1 , s , res);
+            s.deleteCharAt(s.length()-1);
+        }
+    }
+
+    public static void hell(int index , int charindex , String digits , String[] map , StringBuilder s , List<StringBuilder> ls){
+        if(index==digits.length()){
+            ls.add(new StringBuilder(s));
+            return;
+        }
+        if()
+    }
+}
