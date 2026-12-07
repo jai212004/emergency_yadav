@@ -34,11 +34,19 @@ public class Main7 {
         }
     }
 
+
+
     public static void hell(int index , int charindex , String digits , String[] map , StringBuilder s , List<StringBuilder> ls){
         if(index==digits.length()){
             ls.add(new StringBuilder(s));
             return;
         }
-        if()
+        if(charindex==map[digits.charAt(index)-'0'].length()){
+            return;
+        }
+        s.append(map[digits.charAt(index)-'0'].charAt(charindex));
+        hell(index+1 , 0 , digits , map , s , ls);
+        s.deleteCharAt(s.length()-1);
+        hell(index , charindex+1 , digits , map , s , ls);
     }
 }
