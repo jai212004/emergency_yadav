@@ -34,7 +34,17 @@ public class Main7 {
         }
     }
 
-
+    public List<String> letterCombinations(String digits) {
+        String[] map = {"" , "" , "abc" , "def" , "ghi" , "jkl" , "mno" , "pqrs" , "tuv" , "wxyz"};
+        StringBuilder s = new StringBuilder();
+        List<StringBuilder> ls = new ArrayList<>();
+        hell(0 , 0 , digits , map , s , ls);
+        List<String> ls2 = new ArrayList<>();
+        for(int i = 0 ; i < ls.size() ; i++){
+            ls2.add(ls.get(i).toString());
+        }
+        return ls2;
+    }
 
     public static void hell(int index , int charindex , String digits , String[] map , StringBuilder s , List<StringBuilder> ls){
         if(index==digits.length()){
