@@ -66,10 +66,6 @@ public class Main7 {
         hell(index , charindex+1 , digits , map , s , ls);
     }
 
-    public boolean exist(char[][] board, String word) {
-        //your code goes here
-    }
-
     public static boolean boolHelp(char[][] board, int row , int col , String word , int Stringindex){
         if(Stringindex==word.length()){
             return true;
@@ -86,5 +82,18 @@ public class Main7 {
         );
         board[row][col] = temp;
         return chr;
+    }
+    public static boolean exist(char[][] board , String word){
+        char gt = word.charAt(0);
+        for(int i = 0 ; i < board.length ; i++){
+            for(int j = 0 ; j < board[i].length ; j++){
+                if(word.charAt(0)==gt){
+                    if(boolHelp(board , i , j , word , 0)){
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

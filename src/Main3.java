@@ -491,4 +491,48 @@ A binary string is a string consisting only of
             s.deleteCharAt(s.length()-1);
         }
     }
+
+    public List<String> findPath(int[][] grid) {
+        List<String> ls2 = new ArrayList<>();
+        if(grid[0][0]==0){
+            return ls2;
+        }
+        StringBuilder s = new StringBuilder();
+        List<StringBuilder> ls = new ArrayList<>();
+        helli(0 , 0 , s , ls , grid);
+        for(int i = 0 ; i < ls.size() ; i++){
+            ls2.add(ls.get(i).toString());
+        }
+        return ls2;
+    }
+
+    public static void helli(int row , int col , StringBuilder current , List<StringBuilder> res , int[][] maze){
+        if(row==maze.length-1 && col==maze[0].length-1){
+            res.add(new StringBuilder(current));
+            return;
+        }
+            int temp = maze[row][col];
+            maze[row][col]=-1;
+            if(row<maze.length-1 && maze[row+1][col]==1){
+                current.append("D");
+                helli(row+1 , col , current , res , maze);
+                current.deleteCharAt(current.length()-1);
+            }
+            if(col>0 && maze[row][col-1]==1){
+                current.append("L");
+                helli(row , col-1 , current , res , maze);
+                current.deleteCharAt(current.length()-1);
+            }
+            if(col<maze[0].length-1 && maze[row][col+1]==1){
+                current.append("R");
+                helli(row , col+1 , current , res , maze);
+                current.deleteCharAt(current.length()-1);
+            }
+            if(row>0 && maze[row-1][col]==1){
+                current.append("U");
+                helli(row-1 , col , current , res , maze);
+                current.deleteCharAt(current.length()-1);
+        }
+            maze[row][col]=temp;
+        }
 }

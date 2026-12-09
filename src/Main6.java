@@ -62,4 +62,33 @@ public class Main6 {
         }
         high2(next , arr , current , res);
     }
+
+    public static boolean help(int row , int col , int Stringindex , char[][] board , String word){
+        if(Stringindex==word.length()){
+            return true;
+        }
+        if(row < 0 || row >= board.length || col < 0 || col >= board[0].length || board[row][col]!=word.charAt(Stringindex)){
+            return false;
+        }
+        char temp = board[row][col];
+        board[row][col] = ' ';
+        boolean st = help(row , col+1 , Stringindex+1 , board , word) ||
+                help(row+1 , col , Stringindex+1 , board , word) ||
+                help(row-1 , col , Stringindex+1 , board , word) ||
+                help(row , col-1 , Stringindex+1 , board , word);
+        board[row][col] = temp;
+        return st;
+    }
+    public static Boolean exist(char[][] board , String word){
+        for(int i = 0 ; i < board.length ; i++){
+            for(int j = 0 ; j < board[i].length ; j++){
+                if(board[i][j]==word.charAt(0)){
+                    if(help(i , j , 0 , board , word)){
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
 }
