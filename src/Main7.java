@@ -70,19 +70,21 @@ public class Main7 {
         //your code goes here
     }
 
-    public static void boolHelp(char[][] board , StringBuilder test , int row , int col , int top , int bottom , int left , int right , String word , int Stringindex){
+    public static boolean boolHelp(char[][] board, int row , int col , String word , int Stringindex){
         if(Stringindex==word.length()){
-            return;
+            return true;
         }
-        if(row > 0 && row < board.length && col > 0 && col < board[row].length){
-            top = board[row-1][col];
-            bottom = board[row+1][col];
-            left = board[row][col-1];
-            right = board[row][col+1];
-            if(top==word.charAt(Stringindex)){
-                test.append(top);
-                boolHelp(board , test ,row-1 , col , top , bottom , left , right , word , Stringindex+1);
-            }
+        if(row<0 || row>=board.length || col<0 || col>=board[0].length || board[row][col]!=word.charAt(Stringindex)){
+            return false;
         }
+        char temp = board[row][col];
+        board[row][col] = ' ';
+        Boolean chr = (boolHelp(board , row+1 , col , word , Stringindex+1) ||
+                boolHelp(board , row , col+1 , word , Stringindex+1) ||
+                boolHelp(board , row-1 , col , word , Stringindex+1) ||
+                boolHelp(board , row , col-1 , word , Stringindex+1)
+        );
+        board[row][col] = temp;
+        return chr;
     }
 }
