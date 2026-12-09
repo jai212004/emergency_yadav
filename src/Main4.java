@@ -57,4 +57,45 @@ public class Main4 {
         s.deleteCharAt(s.length()-1);
         helll(index , charindex+1 , digits , map , s , res);
     }
+
+    public static void hiel(int row , int col , StringBuilder current , List<StringBuilder> res , int[][] grid){
+        if(row==grid.length-1 && col==grid[0].length-1){
+            res.add(new StringBuilder(current));
+            return;
+        }
+        int temp = grid[row][col];
+        grid[row][col] = -1;
+        //down
+        if(row<grid.length-1 && grid[row+1][col]==1){
+            current.append("D");
+            hiel(row+1 , col , current , res , grid);
+            current.deleteCharAt(current.length()-1);
+        }
+        if(col>0 && grid[row][col-1]==1){
+            current.append("L");
+            hiel(row , col-1 , current , res , grid);
+            current.deleteCharAt(current.length()-1);
+        }
+        if(col<grid[0].length-1 && grid[row][col+1]==1){
+            current.append("R");
+            hiel(row+1 , col , current , res , grid);
+            current.deleteCharAt(current.length()-1);
+        }
+        if(row>0 && grid[row-1][col]==1){
+            current.append("u");
+            hiel(row-1 , col , current , res , grid);
+            current.deleteCharAt(current.length()-1);
+        }
+        grid[row][col] = temp;
+    }
+    public List<String> findPath(int[][] grid) {
+        List<StringBuilder> ls = new ArrayList<>();
+        List<String> ls2 = new ArrayList<>();
+        StringBuilder s = new StringBuilder();
+        hiel(0 , 0 , s , ls , grid);
+        for(int i = 0 ; i < ls.size() ; i++){
+            ls2.add(ls.get(i).toString());
+        }
+        return ls2;
+    }
 }

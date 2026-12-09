@@ -535,4 +535,5 @@ A binary string is a string consisting only of
         }
             maze[row][col]=temp;
         }
+
 }
