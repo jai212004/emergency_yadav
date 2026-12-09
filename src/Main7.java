@@ -65,4 +65,24 @@ public class Main7 {
         s.deleteCharAt(s.length()-1);
         hell(index , charindex+1 , digits , map , s , ls);
     }
+
+    public boolean exist(char[][] board, String word) {
+        //your code goes here
+    }
+
+    public static void boolHelp(char[][] board , StringBuilder test , int row , int col , int top , int bottom , int left , int right , String word , int Stringindex){
+        if(Stringindex==word.length()){
+            return;
+        }
+        if(row > 0 && row < board.length && col > 0 && col < board[row].length){
+            top = board[row-1][col];
+            bottom = board[row+1][col];
+            left = board[row][col-1];
+            right = board[row][col+1];
+            if(top==word.charAt(Stringindex)){
+                test.append(top);
+                boolHelp(board , test ,row-1 , col , top , bottom , left , right , word , Stringindex+1);
+            }
+        }
+    }
 }
