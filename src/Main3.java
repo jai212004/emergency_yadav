@@ -535,5 +535,14 @@ A binary string is a string consisting only of
         }
             maze[row][col]=temp;
         }
-
+        public static boolean canJump(int[] arr){
+                int maxIndex = 0;
+                for(int i = 0 ; i < arr.length ; i++){
+                    if(i > maxIndex){
+                        return false;
+                    }
+                    maxIndex = Math.max(maxIndex , i+arr[i]);
+                }
+                return true;
+        }
 }
