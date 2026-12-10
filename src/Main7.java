@@ -96,4 +96,29 @@ public class Main7 {
         }
         return false;
     }
+    public boolean canJump(int[] nums) {
+        boolean[] bool = new boolean[nums.length];
+        return haha(0 , bool , nums);
+    }
+
+    public static boolean haha(int index , boolean[] res , int[] nums){
+        if(res[index]){
+            return false;
+        }
+        if(index>=nums.length-1){
+            return true;
+        }
+        if(nums[index]==0 && index!=nums.length-1){
+            return false;
+        }
+            for (int j = 1 ; j <= nums[index] ; j++){
+                boolean cha = haha(index+j , res , nums);
+                if(cha){
+                    return true;
+                }else{
+                    res[index+j]=true;
+                }
+            }
+            return false;
+    }
 }
