@@ -91,4 +91,20 @@ public class Main6 {
         }
         return false;
     }
+
+    /*
+    we start at first index 0 , for every index we iterate sum + j where j ranges from 1 to index value ,
+     if we find that we reached to an index whose value is 0 and we havent reached
+      the end we return false, if we find that the index we reached after addition is greater than equal to length of array we return true , the for loop ensures that for each index we reach we go deep traversing the sum , if the boolean value is true we know that loop must end now but if the boolean value has returned false we set that particular value as true meaning if in future we reach that index we dont need to check it as it will lead to a 0 wall in middle , res[index+j]=true will never be out of bound as this condition only shoots when boolean value returns true and it would only happen when index+j is inside array and equal to 0
+     */
+    public static boolean canJump(int[] arr){
+        int maxIndex = 0;
+        for(int i = 0 ; i < arr.length ; i++){
+            if(i>maxIndex){
+                return false;
+            }
+            maxIndex = Math.max(maxIndex , i+arr[i]);
+        }
+        return true;
+    }
 }
