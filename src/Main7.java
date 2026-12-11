@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Main7 {
@@ -121,4 +122,40 @@ public class Main7 {
             }
             return false;
     }
+    public int findPlatform(int[] Arrival, int[] Departure) {
+        Arrays.sort(Arrival);
+        Arrays.sort(Departure);
+        int busy = 0;
+        int max = Integer.MIN_VALUE;
+        int i = 0;
+        int j = 0;
+        while(i!=Arrival.length){
+            if(Arrival[i]<Departure[j]){
+                i++;
+                busy++;
+            }else{
+                j++;
+                busy--;
+            }
+            if(busy>max){
+                max=busy;
+            }
+        }
+        return max;
+    }
+    /*
+    we sort both arrivals and departures to make our approach time centric
+    and not train centric as we dont need to know which train is which
+    but we need count of platforms needed so that no train has to wait ,
+    then we keep 4 variables i , j , busy , max , initially busy , i , j are 0 then
+    we ensure our approach is to find the next event which means the one which is earliest
+    we keep on incrementing to that side where the earliest element is found,
+    suppose we found an element Arrival[i] which is less than Departure[j]
+    we increment i as incrementing j doesnt make any sense as Arrival[i] would still be less
+    than equal to Departure[j+1] , so we increment the lesser side to get comparison ,
+    we increment busy when arrival is less than departure and decrement when decrement when
+    departure[j] is less than arrival[i]. we check whether current busy is greater than max , if not we update
+    and return max as answer , our loop condition is i!=Arrival.length as
+    the worst case can be when all trains only arrive and none departs
+     */
 }
