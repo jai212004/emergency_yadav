@@ -187,4 +187,32 @@ public class Main4 {
         current.remove(current.size()-1);
         helpkarMC(remainingSum , inputs+1 , noofselected , shouldBeselected , current , res);
     }
+    public List<List<String>> partition(String s) {
+
+    }
+    public static void helpKroNa(int index ,String j ,String s , List<String> ls , List<List<String>> ls2){
+        if(index==s.length()){
+            return;
+        }
+
+    }
+
+    public static boolean palinCheck(String s){
+        if(s.isEmpty()){
+            return true;
+        }
+        int breakPoint = -1;
+        if(s.length()%2==0){
+            breakPoint=s.length()/2;
+        }else{
+            breakPoint=(s.length()+1)/2;
+        }
+        boolean res = true;
+        for(int i = 0 ; i < breakPoint ; i++){
+            if(s.charAt(i)!=s.charAt(s.length()-i+1)){
+                res=false;
+            }
+        }
+        return res;
+    }
 }
