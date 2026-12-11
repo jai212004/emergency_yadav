@@ -156,6 +156,9 @@ public class Main7 {
     we increment busy when arrival is less than departure and decrement when decrement when
     departure[j] is less than arrival[i]. we check whether current busy is greater than max , if not we update
     and return max as answer , our loop condition is i!=Arrival.length as
-    the worst case can be when all trains only arrive and none departs
+    the worst case can be when all trains only arrive and none departs ,
+    Two arrivals at the same time: each adds one, so order doesn't matter.
+An arrival and a departure at the same time: the arrival goes first,
+ because the departing train is still there at that moment, and the code does this with <=.
      */
 }

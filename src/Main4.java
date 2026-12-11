@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Main4 {
     public static void help(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
@@ -142,5 +139,26 @@ public class Main4 {
             ls2.add(ls.get(i).toString());
         }
         return ls2;
+    }
+    public int findPlatform(int[] Arrival, int[] Departure) {
+        Arrays.sort(Arrival);
+        Arrays.sort(Departure);
+        int i = 0;
+        int j = 0;
+        int busy = 0;
+        int max = 0;
+        while (i!=Arrival.length){
+            if(Arrival[i]<=Departure[j]){
+                busy++;
+                i++;
+            }else{
+                busy--;
+                j++;
+            }
+            if(busy>max){
+                max=busy;
+            }
+        }
+        return max;
     }
 }
