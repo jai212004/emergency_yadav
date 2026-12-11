@@ -190,14 +190,18 @@ public class Main4 {
     public List<List<String>> partition(String s) {
 
     }
-    public static void helpKroNa(int index ,String j ,String s , List<String> ls , List<List<String>> ls2){
-        if(index==s.length()){
+    public static void helpKroNa(int start , int end , String s , List<String> ls , List<List<String>> ls2){
+        if(start==s.length()){
+            ls2.add(new ArrayList<>(ls));
             return;
         }
+        for(int i = start ; i < end ; i++){
 
+        }
     }
 
-    public static boolean palinCheck(String s){
+    public static boolean palinCheck(String j , int start , int end){
+        String s = j.substring(start , end-1);
         if(s.isEmpty()){
             return true;
         }
