@@ -1,6 +1,10 @@
 import java.util.*;
 
 public class Main4 {
+    public static void main(String[] args) {
+        List<List<Integer>> ls = combinationSum3(3 , 7);
+        System.out.println(ls.toString());
+    }
     public static void help(int n , int open , int close , StringBuilder s , List<StringBuilder> res){
         if(open==n && close==n){
             res.add(new StringBuilder(s));
@@ -160,5 +164,27 @@ public class Main4 {
             }
         }
         return max;
+    }
+    public static List<List<Integer>> combinationSum3(int k, int n) {
+        List<Integer> ls = new ArrayList<>();
+        List<List<Integer>> ls2 = new ArrayList<>();
+        helpkarMC(n , 1 , 0 , k , ls , ls2);
+        return ls2;
+    }
+
+    public static void helpkarMC(int remainingSum , int inputs , int noofselected , int shouldBeselected , List<Integer> current , List<List<Integer>> res){
+        if(noofselected==shouldBeselected){
+            if(remainingSum==0){
+                res.add(new ArrayList<>(current));
+            }
+            return;
+        }
+        if(remainingSum<0 || inputs>9){
+            return;
+        }
+        current.add(inputs);
+        helpkarMC(remainingSum-inputs , inputs+1 , noofselected+1 , shouldBeselected , current , res);
+        current.remove(current.size()-1);
+        helpkarMC(remainingSum , inputs+1 , noofselected , shouldBeselected , current , res);
     }
 }
